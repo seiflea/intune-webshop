@@ -4,7 +4,7 @@ import LegalPlaceholder from '../components/LegalPlaceholder.astro';
 // Tabelle aller eingesetzten Medien. Neue Einträge hier ergänzen.
 const media = [
   { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Fontsource (npm @fontsource-variable/outfit), lokal eingebunden', urheber: '', lizenz: '', ort: 'gesamte Website' },
-  { medium: 'Emojis', typ: 'Grafik/Zeichen', quelle: 'System-Emoji-Schrift des Endgeräts (Unicode-Zeichen)', urheber: '', lizenz: '', ort: 'Dashboard, Startseite' },
+  { medium: 'Fluent Emoji 3D (Lebensmittel, Gerichte, Icons)', typ: 'Grafik (PNG)', quelle: 'github.com/microsoft/fluentui-emoji', urheber: '', lizenz: '', ort: 'Demo-App, Startseite, Cookie-Banner' },
   { medium: 'Logo / Bildmarke', typ: 'Grafik (SVG)', quelle: 'Eigenes Werk', urheber: '', lizenz: '', ort: 'Header, Favicon' },
   { medium: '[Video]', typ: 'Video', quelle: '', urheber: '', lizenz: '', ort: 'Startseite' },
   { medium: '[Sound]', typ: 'Audio', quelle: '', urheber: '', lizenz: '', ort: '' },
@@ -16,7 +16,7 @@ const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwen
 <LegalLayout title="Quellen & Lizenzen" lead="Übersicht aller verwendeten Medien und ihrer Nutzungsrechte.">
   <div class="overflow-x-auto rounded-2xl ring-1 ring-ink/10" tabindex="0" role="region" aria-label="Medientabelle">
     <table class="w-full min-w-[40rem] text-left text-sm">
-      <thead class="bg-lilac-soft"><tr>{cols.map((c) => <th scope="col" class="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
+      <thead class="bg-rose-soft"><tr>{cols.map((c) => <th scope="col" class="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
       <tbody>
         {media.map((m) => (
           <tr class="border-t border-ink/10">

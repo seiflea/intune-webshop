@@ -1,45 +1,47 @@
 ---
 import type { Recipe } from '../data/phases';
-import { tintBg } from '../data/tints';
-interface Props { recipe: Recipe }
-const { recipe: r } = Astro.props;
-const macros = [
-  { k: 'Protein', v: r.protein, c: 'bg-blush' },
-  { k: 'KH', v: r.carbs, c: 'bg-sage' },
-  { k: 'Fett', v: r.fat, c: 'bg-lilac' },
-];
-const total = r.protein + r.carbs + r.fat;
+import { url } from '../data/site';
+interface Props { recipe: Recipe; index: number }
+const { recipe: r, index } = Astro.props;
+const bg = ['bg-blush-soft', 'bg-mint', 'bg-rose-soft', 'bg-sprout'][index % 4];
 ---
-<li class="w-[17.5rem] shrink-0 sm:w-[19rem]">
-  <article class="card flex h-full flex-col p-4">
-    <div class={`relative grid h-40 place-items-center rounded-2xl ${tintBg[r.tint]}`}>
-      <span class="text-7xl drop-shadow-sm" aria-hidden="true">{r.emoji}</span>
+<li class="recipe-slide w-[17rem] shrink-0 transition duration-300 ease-out sm:w-[19rem]" data-slide>
+  <article class={`flex h-full flex-col rounded-[2rem] p-5 shadow-soft ring-1 ring-ink/5 ${bg}`}>
+    <div class="flex items-start justify-between gap-2">
+      <p class="chip bg-white/80 text-xs text-ink">✦ Für deine Phase</p>
       <button type="button" aria-pressed="false" data-fav
-        class="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-white text-ink shadow-soft aria-pressed:text-blush-ink">
+        class="grid size-10 place-items-center rounded-full bg-white text-ink shadow-sm aria-pressed:text-blush-ink">
         <span class="sr-only">{r.title} merken</span>
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="fill-none stroke-current stroke-2 [[aria-pressed=true]_&]:fill-current"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
       </button>
     </div>
-    <h3 class="mt-4 text-lg font-semibold leading-snug">{r.title}</h3>
-    <p class="mt-1 flex gap-3 text-sm text-ink-soft">
-      <span>⏱ {r.minutes} min</span><span>🔥 {r.kcal} kcal</span>
-    </p>
 
-    <dl class="mt-4 grid grid-cols-3 gap-2 text-center">
-      {macros.map((m) => (
-        <div class="rounded-xl bg-paper px-2 py-2">
-          <dt class="text-xs text-ink-soft">{m.k}</dt>
-          <dd class="font-semibold">{m.v} g</dd>
-        </div>
-      ))}
-    </dl>
-    <div class="mt-2 flex h-2 overflow-hidden rounded-full" aria-hidden="true">
-      {macros.map((m) => <span class={m.c} style={`width:${(m.v / total) * 100}%`}></span>)}
+    <div class="relative mx-auto mt-2 grid size-44 place-items-center rounded-full bg-white/90 shadow-lg ring-8 ring-white/50 sm:size-48">
+      <img src={url(`media/emoji/${r.img}.png`)} alt="" width="256" height="256" loading="lazy" class="size-[70%] drop-shadow-xl" />
     </div>
 
+    <div class="mt-5 flex items-end justify-between gap-3">
+      <h3 class="text-lg font-semibold leading-snug">{r.title}</h3>
+      <p class="shrink-0 text-lg font-semibold">{r.kcal}<span class="text-sm font-normal text-ink-soft"> kcal</span></p>
+    </div>
+    <p class="mt-1 text-sm text-ink-soft">⏱ {r.minutes} min</p>
+
+    <dl class="mt-3 flex gap-4 text-sm">
+      <div><dt class="text-ink-soft">Protein</dt><dd class="font-semibold">{r.protein} g</dd></div>
+      <div><dt class="text-ink-soft">KH</dt><dd class="font-semibold">{r.carbs} g</dd></div>
+      <div><dt class="text-ink-soft">Fett</dt><dd class="font-semibold">{r.fat} g</dd></div>
+    </dl>
     <p class="sr-only">Wichtige Mikronährstoffe:</p>
-    <ul class="mt-4 flex flex-wrap gap-2">
-      {r.micros.map((m) => <li class="chip bg-mint text-leaf">✦ {m}</li>)}
+    <ul class="mt-3 flex flex-wrap gap-1.5">
+      {r.micros.map((m) => <li class="chip bg-white/80 text-xs text-leaf">{m}</li>)}
     </ul>
+
+    <button type="button" data-plan aria-pressed="false"
+      class="mt-5 flex min-h-12 w-full items-center justify-between rounded-full bg-ink py-1.5 pl-6 pr-1.5 text-white transition hover:bg-ink/90">
+      <span data-plan-label>Zum Wochenplan</span>
+      <span class="grid size-9 place-items-center rounded-full bg-white text-ink" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" data-plan-icon><path d="M12 5v14M5 12h14"/></svg>
+      </span>
+    </button>
   </article>
 </li>

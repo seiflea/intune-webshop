@@ -3,30 +3,28 @@
 
 /* ---------------------------------------------------------------
    Design-Tokens
-   Basis: Palette melanie / seashell / deep blush / port gore
-   + ergänzende Grüntöne. Alle Text-Farben auf weißem/hellem
+   Nur Rosa- und Grüntöne. Alle Text-Farben auf weißem/hellem
    Grund erreichen mind. 4.5:1 (WCAG 1.4.3).
 ---------------------------------------------------------------- */
 @theme {
   --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #2f234b;         /* port gore – Haupttext, 14.4:1 auf Weiß */
-  --color-ink-soft: #5e5476;    /* Sekundärtext, 7:1 */
-  --color-paper: #f7f3f8;       /* Seitenhintergrund */
+  --color-ink: #1d3b2c;         /* Tiefgrün – Haupttext, 12.3:1 auf Weiß */
+  --color-ink-soft: #4b6456;    /* Sekundärtext, 6.5:1 */
+  --color-paper: #fbf3f5;       /* zartrosa Seitenhintergrund */
   --color-seashell: #f1f1f1;
-  --color-lilac: #e9c6e2;       /* melanie */
-  --color-lilac-soft: #f5e6f1;
+  --color-rose: #f6cfdc;        /* helles Rosa */
+  --color-rose-soft: #fdeef3;
   --color-blush: #e86394;       /* deep blush – nur Flächen/Deko */
-  --color-blush-ink: #b8336a;   /* blush für Text/Buttons, 5.7:1 */
+  --color-blush-ink: #b8336a;   /* Rosa für Text/Buttons, 5.7:1 */
   --color-blush-soft: #fce8f0;
   --color-sage: #a9d3a0;
   --color-mint: #e3f1de;
+  --color-sprout: #eaf4e4;      /* sehr helles Grün */
   --color-leaf: #2e6b4e;        /* Grün für Text, 6.3:1 */
-  --color-honey: #fff1d6;
-  --color-honey-ink: #7a4a00;
 
   --radius-card: 1.75rem;
-  --shadow-soft: 0 10px 30px -12px rgb(47 35 75 / 0.18);
+  --shadow-soft: 0 10px 30px -12px rgb(29 59 44 / 0.16);
 }
 
 html {
@@ -46,7 +44,7 @@ html {
 body {
   @apply bg-paper text-ink font-sans antialiased;
   background-image:
-    radial-gradient(60rem 30rem at 0% 0%, rgb(233 198 226 / 0.45), transparent 60%),
+    radial-gradient(60rem 30rem at 0% 0%, rgb(246 207 220 / 0.55), transparent 60%),
     radial-gradient(50rem 30rem at 100% 10%, rgb(169 211 160 / 0.30), transparent 60%);
   background-attachment: fixed;
 }
@@ -66,7 +64,7 @@ body {
 }
 @utility btn-primary { @apply btn bg-ink text-white hover:bg-ink/90; }
 @utility btn-accent  { @apply btn bg-blush-ink text-white hover:bg-blush-ink/90; }
-@utility btn-ghost   { @apply btn bg-white text-ink ring-1 ring-ink/15 hover:bg-lilac-soft; }
+@utility btn-ghost   { @apply btn bg-white text-ink ring-1 ring-ink/15 hover:bg-rose-soft; }
 @utility chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium; }
 @utility container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
 
@@ -93,3 +91,13 @@ body {
 .carousel { scroll-snap-type: x mandatory; scrollbar-width: none; }
 .carousel::-webkit-scrollbar { display: none; }
 .carousel > * { scroll-snap-align: start; }
+
+/* Rezept-Karussell mit zentrierter aktiver Karte */
+.carousel-center { padding-inline: calc(50% - 8.5rem); }
+@media (min-width: 640px) { .carousel-center { padding-inline: calc(50% - 9.5rem); } }
+.carousel-center > * { scroll-snap-align: center; }
+
+/* sanftes Schweben des Phasen-Visuals */
+@keyframes drift { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+.motion-paused .drift { animation-play-state: paused; }

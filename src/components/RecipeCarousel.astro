@@ -5,17 +5,24 @@ interface Props { recipes: Recipe[]; label: string }
 const { recipes, label } = Astro.props;
 ---
 <div class="relative" data-carousel>
-  <div class="mb-4 flex justify-end gap-2">
-    <button type="button" data-prev class="grid size-11 place-items-center rounded-full bg-white ring-1 ring-ink/10 hover:bg-lilac-soft disabled:opacity-40">
-      <span class="sr-only">Vorherige Rezepte</span>
+  <ul class="carousel carousel-center flex items-center gap-5 overflow-x-auto py-6 cursor-grab" tabindex="0" aria-label={label} data-track>
+    {recipes.map((r, i) => <RecipeCard recipe={r} index={i} />)}
+  </ul>
+  <div class="mt-2 flex items-center justify-center gap-4">
+    <button type="button" data-prev class="grid size-11 place-items-center rounded-full bg-white ring-1 ring-ink/10 hover:bg-rose-soft disabled:opacity-40">
+      <span class="sr-only">Vorheriges Rezept</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
     </button>
+    <div class="flex gap-1" data-dots>
+      {recipes.map((r, i) => (
+        <button type="button" data-dot={i} class="grid size-6 place-items-center" aria-label={`Rezept ${i + 1}: ${r.title}`}>
+          <span class="block size-2 rounded-full bg-ink/25 transition-all [[aria-current=true]>&]:w-5 [[aria-current=true]>&]:bg-ink"></span>
+        </button>
+      ))}
+    </div>
     <button type="button" data-next class="grid size-11 place-items-center rounded-full bg-ink text-white hover:bg-ink/90 disabled:opacity-40">
-      <span class="sr-only">Nächste Rezepte</span>
+      <span class="sr-only">Nächstes Rezept</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
     </button>
   </div>
-  <ul class="carousel -mx-4 flex gap-5 overflow-x-auto px-4 pb-6 pt-1 cursor-grab" tabindex="0" aria-label={label} data-track>
-    {recipes.map((r) => <RecipeCard recipe={r} />)}
-  </ul>
 </div>
