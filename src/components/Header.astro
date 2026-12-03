@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import { site, url, mainNav } from '../data/site';
+const current = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '').replace(/^\/|\/$/g, '');
+---
+<header class="sticky top-0 z-40 border-b border-ink/5 bg-paper/80 backdrop-blur-md">
+  <div class="container-page flex h-18 items-center justify-between gap-4">
+    <a href={url()} class="flex items-center gap-2 text-xl font-semibold tracking-tight">
+      <Logo />
+      <span>{site.brand}</span>
+    </a>
+
+    <nav aria-label="Hauptnavigation" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {mainNav.map((item) => (
+          <li>
+            <a
+              href={url(item.href)}
+              aria-current={current === item.href ? 'page' : undefined}
+              class="rounded-full px-4 py-2 font-medium text-ink-soft hover:bg-white hover:text-ink aria-[current=page]:bg-white aria-[current=page]:text-ink aria-[current=page]:shadow-soft"
+            >{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={url('anmelden')} class="btn-primary hidden sm:inline-flex !py-2">Anmelden</a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="md:hidden grid size-11 place-items-center rounded-full bg-white ring-1 ring-ink/10"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="sr-only">Menü</span>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-menu" aria-label="Hauptnavigation mobil" class="md:hidden border-t border-ink/5 bg-paper" hidden>
+    <ul class="container-page flex flex-col py-3">
+      {mainNav.map((item) => (
+        <li>
+          <a href={url(item.href)} aria-current={current === item.href ? 'page' : undefined}
+             class="block rounded-xl px-4 py-3 font-medium aria-[current=page]:bg-white">{item.label}</a>
+        </li>
+      ))}
+      <li><a href={url('anmelden')} class="block rounded-xl px-4 py-3 font-medium">Anmelden</a></li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!open));
+    if (menu) menu.hidden = open;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn?.getAttribute('aria-expanded') === 'true') {
+      btn.setAttribute('aria-expanded', 'false');
+      if (menu) menu.hidden = true;
+      btn.focus();
+    }
+  });
+</script>

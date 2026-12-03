@@ -1,0 +1,45 @@
+---
+import type { Recipe } from '../data/phases';
+import { tintBg } from '../data/tints';
+interface Props { recipe: Recipe }
+const { recipe: r } = Astro.props;
+const macros = [
+  { k: 'Protein', v: r.protein, c: 'bg-blush' },
+  { k: 'KH', v: r.carbs, c: 'bg-sage' },
+  { k: 'Fett', v: r.fat, c: 'bg-lilac' },
+];
+const total = r.protein + r.carbs + r.fat;
+---
+<li class="w-[17.5rem] shrink-0 sm:w-[19rem]">
+  <article class="card flex h-full flex-col p-4">
+    <div class={`relative grid h-40 place-items-center rounded-2xl ${tintBg[r.tint]}`}>
+      <span class="text-7xl drop-shadow-sm" aria-hidden="true">{r.emoji}</span>
+      <button type="button" aria-pressed="false" data-fav
+        class="absolute right-3 top-3 grid size-10 place-items-center rounded-full bg-white text-ink shadow-soft aria-pressed:text-blush-ink">
+        <span class="sr-only">{r.title} merken</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="fill-none stroke-current stroke-2 [[aria-pressed=true]_&]:fill-current"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9Z"/></svg>
+      </button>
+    </div>
+    <h3 class="mt-4 text-lg font-semibold leading-snug">{r.title}</h3>
+    <p class="mt-1 flex gap-3 text-sm text-ink-soft">
+      <span>⏱ {r.minutes} min</span><span>🔥 {r.kcal} kcal</span>
+    </p>
+
+    <dl class="mt-4 grid grid-cols-3 gap-2 text-center">
+      {macros.map((m) => (
+        <div class="rounded-xl bg-paper px-2 py-2">
+          <dt class="text-xs text-ink-soft">{m.k}</dt>
+          <dd class="font-semibold">{m.v} g</dd>
+        </div>
+      ))}
+    </dl>
+    <div class="mt-2 flex h-2 overflow-hidden rounded-full" aria-hidden="true">
+      {macros.map((m) => <span class={m.c} style={`width:${(m.v / total) * 100}%`}></span>)}
+    </div>
+
+    <p class="sr-only">Wichtige Mikronährstoffe:</p>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {r.micros.map((m) => <li class="chip bg-mint text-leaf">✦ {m}</li>)}
+    </ul>
+  </article>
+</li>

@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+
+/* ---------------------------------------------------------------
+   Design-Tokens
+   Basis: Palette melanie / seashell / deep blush / port gore
+   + ergänzende Grüntöne. Alle Text-Farben auf weißem/hellem
+   Grund erreichen mind. 4.5:1 (WCAG 1.4.3).
+---------------------------------------------------------------- */
+@theme {
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #2f234b;         /* port gore – Haupttext, 14.4:1 auf Weiß */
+  --color-ink-soft: #5e5476;    /* Sekundärtext, 7:1 */
+  --color-paper: #f7f3f8;       /* Seitenhintergrund */
+  --color-seashell: #f1f1f1;
+  --color-lilac: #e9c6e2;       /* melanie */
+  --color-lilac-soft: #f5e6f1;
+  --color-blush: #e86394;       /* deep blush – nur Flächen/Deko */
+  --color-blush-ink: #b8336a;   /* blush für Text/Buttons, 5.7:1 */
+  --color-blush-soft: #fce8f0;
+  --color-sage: #a9d3a0;
+  --color-mint: #e3f1de;
+  --color-leaf: #2e6b4e;        /* Grün für Text, 6.3:1 */
+  --color-honey: #fff1d6;
+  --color-honey-ink: #7a4a00;
+
+  --radius-card: 1.75rem;
+  --shadow-soft: 0 10px 30px -12px rgb(47 35 75 / 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Fokus nicht durch Sticky-Header verdeckt (WCAG 2.4.11) */
+  scroll-padding-top: 6rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  @apply bg-paper text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(60rem 30rem at 0% 0%, rgb(233 198 226 / 0.45), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 10%, rgb(169 211 160 / 0.30), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Deutlich sichtbarer Fokusindikator (WCAG 2.4.7 / 2.4.13) */
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+@utility card {
+  @apply rounded-card bg-white/85 backdrop-blur-sm shadow-soft ring-1 ring-ink/5;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 min-h-11 font-medium transition;
+}
+@utility btn-primary { @apply btn bg-ink text-white hover:bg-ink/90; }
+@utility btn-accent  { @apply btn bg-blush-ink text-white hover:bg-blush-ink/90; }
+@utility btn-ghost   { @apply btn bg-white text-ink ring-1 ring-ink/15 hover:bg-lilac-soft; }
+@utility chip { @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-medium; }
+@utility container-page { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+
+@layer components {
+  .sr-only-focusable:not(:focus) { @apply sr-only; }
+
+  /* Fließtext für Rechtstexte */
+  .prose-page h2 { @apply mt-10 mb-3 text-2xl font-semibold; }
+  .prose-page h3 { @apply mt-6 mb-2 text-xl font-semibold; }
+  .prose-page p, .prose-page li { @apply leading-relaxed text-ink; }
+  .prose-page ul { @apply list-disc pl-6 space-y-1; }
+  .prose-page a { @apply text-blush-ink underline underline-offset-2; }
+}
+
+/* Schwebende Lebensmittel-Kugeln */
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.bubble-float { animation: float var(--dur, 6s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+.motion-paused .bubble-float { animation-play-state: paused; }
+
+/* Karussell: Scrollbar ausblenden, Scroll-Snap */
+.carousel { scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel::-webkit-scrollbar { display: none; }
+.carousel > * { scroll-snap-align: start; }

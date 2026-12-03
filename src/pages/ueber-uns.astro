@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+import { site } from '../data/site';
+---
+<Layout title="Über uns" description="Unser Team und unsere Marken">
+  <div class="container-page py-12 md:py-16">
+    <h1 class="text-4xl font-semibold tracking-tight">Über uns</h1>
+
+    <section class="card mt-8 p-6 sm:p-10" aria-labelledby="story-h">
+      <h2 id="story-h" class="text-2xl font-semibold">Unsere Geschichte</h2>
+      <LegalPlaceholder what="Kurzporträt des Unternehmens (Gründung, Standort, Team, Mission)" />
+    </section>
+
+    <section class="mt-12" aria-labelledby="brands-h">
+      <h2 id="brands-h" class="text-3xl font-semibold">Unsere Marken</h2>
+      <p class="mt-2 text-ink-soft">Drei unterschiedliche Markenformen, ihre Bedeutung und die Nizza-Klassen.</p>
+      <ul class="mt-8 grid gap-6 md:grid-cols-3">
+        <li class="card flex flex-col p-6">
+          <div class="grid h-36 place-items-center rounded-2xl bg-lilac-soft">
+            <span class="flex items-center gap-2 text-2xl font-semibold"><Logo size={40} />{site.brand}</span>
+          </div>
+          <h3 class="mt-4 text-lg font-semibold">1 · Wort-/Wortbildmarke</h3>
+          <LegalPlaceholder what="Bedeutung, Nizza-Klassen, Recherche-Ergebnis" />
+        </li>
+        <li class="card flex flex-col p-6">
+          <div class="grid h-36 place-items-center rounded-2xl bg-mint text-ink-soft">Markenform 2</div>
+          <h3 class="mt-4 text-lg font-semibold">2 · [z. B. Bild-, Farb-, Klang- oder Positionsmarke]</h3>
+          <LegalPlaceholder what="Darstellung, Bedeutung, Nizza-Klassen" />
+        </li>
+        <li class="card flex flex-col p-6">
+          <div class="grid h-36 place-items-center rounded-2xl bg-honey text-ink-soft">Markenform 3</div>
+          <h3 class="mt-4 text-lg font-semibold">3 · [Markenform]</h3>
+          <LegalPlaceholder what="Darstellung, Bedeutung, Nizza-Klassen" />
+        </li>
+      </ul>
+    </section>
+  </div>
+</Layout>

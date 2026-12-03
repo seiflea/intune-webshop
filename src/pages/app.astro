@@ -1,0 +1,140 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FoodBubbles from '../components/FoodBubbles.astro';
+import RecipeCarousel from '../components/RecipeCarousel.astro';
+import { phases, CYCLE_LENGTH } from '../data/phases';
+import { tintBg, tintText } from '../data/tints';
+
+// Zyklus-Ring: ein Bogen pro Phase
+const R = 110;
+const C = 2 * Math.PI * R;
+const ringColors = { menstruation: '#e86394', follikel: '#a9d3a0', ovulation: '#f6c76b', luteal: '#cfa6dd' };
+const GAP = 6;
+const arcs = phases.map((p) => {
+  const len = ((p.days[1] - p.days[0] + 1) / CYCLE_LENGTH) * C;
+  const start = ((p.days[0] - 1) / CYCLE_LENGTH) * 360 - 90;
+  return { id: p.id, len: len - GAP, start, color: ringColors[p.id] };
+});
+const phaseMeta = phases.map((p) => ({ id: p.id, name: p.name, emoji: p.emoji, from: p.days[0], to: p.days[1] }));
+---
+<Layout title="Mein Tag" description="Demo-Dashboard: Ernährung passend zur aktuellen Zyklusphase">
+  <div class="container-page pt-8 md:pt-12" id="dashboard">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-ink-soft">Hallo, <span data-username>Demo-Nutzerin</span> 👋</p>
+        <h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Dein Teller für heute</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="day" class="text-sm font-medium">Zyklustag (Demo)</label>
+        <input id="day" type="range" min="1" max={CYCLE_LENGTH} value="3"
+               class="w-40 accent-[#b8336a]" aria-describedby="day-out" />
+        <output id="day-out" for="day" class="chip bg-white ring-1 ring-ink/10">Tag 3</output>
+        <button type="button" id="motion-toggle" aria-pressed="false" class="btn-ghost !px-4 !py-2 text-sm">
+          ⏸ Animation pausieren
+        </button>
+      </div>
+    </div>
+
+    <!-- HERO: links Lebensmittel, Mitte Phase, rechts Nährstoffe -->
+    <section aria-labelledby="phase-heading" class="mt-8 grid items-center gap-6 lg:grid-cols-[1fr_1.1fr_1fr]">
+      <!-- Mitte zuerst im DOM (mobil oben), per order auf Desktop in der Mitte -->
+      <div class="card relative order-1 flex flex-col items-center p-6 text-center lg:order-2">
+        <div class="relative size-64 sm:size-72">
+          <svg viewBox="0 0 260 260" class="size-full" aria-hidden="true">
+            <circle cx="130" cy="130" r={R} fill="none" stroke="#f1f1f1" stroke-width="18" />
+            {arcs.map((a) => (
+              <circle cx="130" cy="130" r={R} fill="none" stroke={a.color} stroke-width="18" stroke-linecap="round"
+                      stroke-dasharray={`${a.len} ${C}`} transform={`rotate(${a.start} 130 130)`} data-arc={a.id} class="transition-opacity" />
+            ))}
+            <g id="ring-marker" class="transition-transform duration-500" style="transform-origin:130px 130px">
+              <circle cx="130" cy="20" r="14" fill="#2f234b" stroke="#fff" stroke-width="4" />
+            </g>
+          </svg>
+          <div class="absolute inset-0 grid place-items-center">
+            <div>
+              <p class="text-5xl" aria-hidden="true" data-phase-emoji>🌙</p>
+              <p class="mt-1 text-sm uppercase tracking-widest text-ink-soft">Aktuelle Phase</p>
+              <h2 id="phase-heading" class="text-2xl font-semibold" data-phase-name>Menstruation</h2>
+              <p class="text-ink-soft" data-phase-days>Tag 3 von 28</p>
+            </div>
+          </div>
+        </div>
+        <p class="sr-only" aria-live="polite" id="phase-live"></p>
+        {phases.map((p) => (
+          <p data-phase-panel={p.id} hidden={p.id !== 'menstruation'} class="mt-4 max-w-xs text-ink-soft">{p.summary}</p>
+        ))}
+      </div>
+
+      <div class="order-3 lg:order-1">
+        <h2 class="mb-2 text-center text-lg font-semibold lg:text-left">Gut für dich jetzt</h2>
+        {phases.map((p) => (
+          <div data-phase-panel={p.id} hidden={p.id !== 'menstruation'}><FoodBubbles phase={p} /></div>
+        ))}
+      </div>
+
+      <div class="order-2 lg:order-3">
+        {phases.map((p) => (
+          <div data-phase-panel={p.id} hidden={p.id !== 'menstruation'} class="card p-6">
+            <h2 class="text-lg font-semibold">Nährstoff-Fokus</h2>
+            <ul class="mt-4 space-y-4">
+              {p.micros.map((m) => {
+                const pct = Math.min(100, Math.round((m.today / m.target) * 100));
+                return (
+                  <li>
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="font-medium">{m.name}</span>
+                      <span class="text-sm text-ink-soft">{m.today} / {m.target} {m.unit}</span>
+                    </div>
+                    <div class="mt-1.5 h-2.5 rounded-full bg-seashell" role="progressbar" aria-label={`${m.name} heute`}
+                         aria-valuenow={pct} aria-valuemin="0" aria-valuemax="100" aria-valuetext={`${pct} Prozent des Tagesziels`}>
+                      <div class="h-full rounded-full bg-gradient-to-r from-sage to-leaf" style={`width:${pct}%`}></div>
+                    </div>
+                    <p class="mt-1 text-xs text-ink-soft">{m.why}</p>
+                  </li>
+                );
+              })}
+            </ul>
+            <h3 class="mt-6 font-semibold">Makros (Tagesrichtwert)</h3>
+            <dl class="mt-3 grid grid-cols-2 gap-2">
+              {p.macros.map((m) => (
+                <div class={`rounded-2xl p-3 ${tintBg[p.tint]}`}>
+                  <dt class="text-xs text-ink-soft">{m.name}</dt>
+                  <dd class="font-semibold">{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- REZEPTE -->
+    <section aria-labelledby="recipes-heading" class="mt-16">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p class="text-sm uppercase tracking-widest text-ink-soft">Empfohlen für dich</p>
+          <h2 id="recipes-heading" class="text-2xl font-semibold sm:text-3xl">Rezepte für deine Phase</h2>
+        </div>
+      </div>
+      {phases.map((p) => (
+        <div data-phase-panel={p.id} hidden={p.id !== 'menstruation'} class="mt-4">
+          <p class={`mb-2 font-medium ${tintText[p.tint]}`}>{p.emoji} {p.name}</p>
+          <RecipeCarousel recipes={p.recipes} label={`Rezepte für die ${p.name}`} />
+        </div>
+      ))}
+    </section>
+
+    <p class="mt-6 text-sm text-ink-soft">
+      Alle Werte sind Demo-Daten. [Platzhalter für Hinweis/Disclaimer – selbst verfassen]
+    </p>
+  </div>
+</Layout>
+
+<script define:vars={{ phaseMeta, CYCLE_LENGTH }}>
+  window.__phases = phaseMeta;
+  window.__cycleLength = CYCLE_LENGTH;
+</script>
+<script>
+  import { initDashboard } from '../scripts/dashboard';
+  initDashboard();
+</script>

@@ -1,0 +1,92 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, url } from '../data/site';
+import { phases } from '../data/phases';
+import { tintBg, tintText } from '../data/tints';
+import { plans } from '../data/plans';
+
+const features = [
+  { emoji: '🔄', title: 'Phasen-Tracking', text: 'Trage deinen Zyklusstart ein – wir zeigen dir jeden Tag, in welcher Phase du bist.' },
+  { emoji: '🥗', title: 'Passende Rezepte', text: 'Über 300 Rezepte, sortiert nach dem, was dein Körper gerade gut gebrauchen kann.' },
+  { emoji: '📊', title: 'Mikro & Makro', text: 'Eisen, Magnesium, Protein & Co. auf einen Blick – ohne Kalorien-Stress.' },
+  { emoji: '🛒', title: 'Wochenplan & Einkauf', text: 'Plane deine Woche und erhalte automatisch eine Einkaufsliste.' },
+];
+---
+<Layout title="Ernährung im Takt deines Zyklus">
+  <!-- Hero -->
+  <section class="container-page grid items-center gap-10 py-12 md:grid-cols-2 md:py-20">
+    <div>
+      <p class="chip bg-mint text-leaf">🌱 Neu: Wochenplaner</p>
+      <h1 class="mt-4 text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+        Iss, was dein Zyklus <span class="text-blush-ink">gerade braucht</span>.
+      </h1>
+      <p class="mt-5 max-w-lg text-lg text-ink-soft">
+        {site.brand} schlägt dir passend zu deiner Zyklusphase Lebensmittel und Rezepte vor –
+        inklusive der Mikro- und Makronährstoffe, auf die es jetzt ankommt.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={url('preise')} class="btn-accent">Premium testen</a>
+        <a href={url('app')} class="btn-ghost">Demo ansehen</a>
+      </div>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-4" aria-label="Die vier Zyklusphasen">
+      {phases.map((p, i) => (
+        <li class={`rounded-card p-5 shadow-soft ${tintBg[p.tint]} ${i % 2 ? 'translate-y-6' : ''}`}>
+          <span class="text-4xl" aria-hidden="true">{p.emoji}</span>
+          <h2 class={`mt-3 font-semibold ${tintText[p.tint]}`}>{p.name}</h2>
+          <p class="text-sm text-ink-soft">Tag {p.days[0]}–{p.days[1]}</p>
+          <p class="mt-3 text-2xl" aria-label={`Typische Lebensmittel: ${p.foods.slice(0, 3).map((f) => f.name).join(', ')}`}>
+            {p.foods.slice(0, 3).map((f) => f.emoji).join(' ')}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Features -->
+  <section class="container-page py-12" aria-labelledby="features-h">
+    <h2 id="features-h" class="text-3xl font-semibold">So funktioniert’s</h2>
+    <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {features.map((f) => (
+        <li class="card p-6">
+          <span class="grid size-12 place-items-center rounded-2xl bg-lilac-soft text-2xl" aria-hidden="true">{f.emoji}</span>
+          <h3 class="mt-4 text-lg font-semibold">{f.title}</h3>
+          <p class="mt-2 text-ink-soft">{f.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Medien-Platzhalter (Aufgabe 2: Video / Audio) -->
+  <section class="container-page py-12" aria-labelledby="media-h">
+    <div class="card grid gap-8 p-6 md:grid-cols-2 md:p-10">
+      <div>
+        <h2 id="media-h" class="text-3xl font-semibold">{site.brand} in 60 Sekunden</h2>
+        <p class="mt-3 text-ink-soft">Kurzes Erklärvideo zur App.</p>
+        <p class="mt-6 text-sm text-ink-soft">
+          Quellen und Lizenzen aller Medien: <a class="text-blush-ink underline" href={url('medien')}>Quellen &amp; Lizenzen</a>
+        </p>
+      </div>
+      <!-- TODO: lizenziertes Video (z. B. Wikimedia Commons / Pexels) in public/media ablegen,
+           <video controls> mit <track kind="captions"> einbinden und in medien.astro dokumentieren -->
+      <div class="grid aspect-video place-items-center rounded-2xl border-2 border-dashed border-ink/20 bg-mint/60 text-center text-ink-soft">
+        <p>🎬 Video-Platzhalter<br /><span class="text-sm">mit Untertiteln (WCAG 1.2.2)</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preise -->
+  <section class="container-page py-12" aria-labelledby="price-h">
+    <h2 id="price-h" class="text-3xl font-semibold">Wähle deinen Plan</h2>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      {plans.map((p) => (
+        <li class={`card flex flex-col p-6 ${p.highlight ? 'ring-2 ring-blush-ink' : ''}`}>
+          <h3 class="text-lg font-semibold">{p.name}</h3>
+          <p class="mt-2"><span class="text-3xl font-semibold">{p.price}</span> <span class="text-ink-soft">{p.period}</span></p>
+          <a href={url('preise')} class={`mt-6 ${p.highlight ? 'btn-accent' : 'btn-ghost'}`}>Details<span class="sr-only"> zu {p.name}</span></a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>

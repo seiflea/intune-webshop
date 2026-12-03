@@ -1,0 +1,33 @@
+---
+import type { Phase } from '../data/phases';
+import { tintTo } from '../data/tints';
+interface Props { phase: Phase }
+const { phase } = Astro.props;
+// feste, organisch wirkende Positionen (in %) + Größe + Tiefe für Parallax
+const spots = [
+  { x: 3, y: 3, s: 6, d: 18 },
+  { x: 57, y: 0, s: 5.5, d: 10 },
+  { x: 31, y: 31, s: 7, d: 24 },
+  { x: 0, y: 44, s: 5.5, d: 12 },
+  { x: 71, y: 36, s: 5.75, d: 20 },
+  { x: 26, y: 73, s: 5, d: 8 },
+];
+---
+<ul class="relative mx-auto h-[24rem] w-full max-w-[22rem]" aria-label={`Empfohlene Lebensmittel: ${phase.name}`}>
+  {phase.foods.map((f, i) => {
+    const p = spots[i % spots.length];
+    return (
+      <li class="absolute" style={`left:${p.x}%;top:${p.y}%;`}>
+        <div data-depth={p.d} class="bubble transition-transform duration-300 ease-out will-change-transform">
+          <div class="bubble-float group flex flex-col items-center" style={`--dur:${5 + i * 0.7}s;--delay:${-i * 0.9}s`}>
+            <span
+              class={`grid place-items-center rounded-full bg-gradient-to-br from-white ${tintTo[phase.tint]} shadow-soft ring-1 ring-ink/5 transition duration-300 group-hover:scale-110`}
+              style={`width:${p.s}rem;height:${p.s}rem;font-size:${p.s * 0.45}rem`}
+              aria-hidden="true">{f.emoji}</span>
+            <span class="mt-1 rounded-full bg-white/90 px-2 text-xs font-medium">{f.name}</span>
+          </div>
+        </div>
+      </li>
+    );
+  })}
+</ul>

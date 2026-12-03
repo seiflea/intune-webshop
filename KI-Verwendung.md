@@ -1,0 +1,41 @@
+# Dokumentation der KI-Verwendung
+
+Gemäß Vorgabe der LVA-Leitung (TUWEL-Forum „KI-Verwendung beim Praxisbeispiel“, 27.11.2026):
+KI darf für die **technischen Teile** verwendet werden; alle **rechtlichen Teile**
+(Barrierefreiheitserklärung, Marke, Lizenz, Datenschutz, Impressum, Urheberrechts-Dokumentation)
+werden **selbstständig** verfasst. Wörtlich generierte oder übernommene Rechtstexte sind nicht gestattet
+(Forum „Praxisbeispiel – Vorlagen“, 01.12.2026).
+
+Verwendetes Tool: Claude (Anthropic) über Claude Code.
+
+## Wofür KI verwendet wurde
+
+| Bereich | Umfang der KI-Unterstützung | Eigenleistung |
+|---|---|---|
+| Ideenfindung Produkt (Aufgabe 0) | Gegenüberstellung von zwei Produktideen, Vorschlag eines Steckbriefs | Auswahl der Idee, finale Festlegung von Produkt, Unternehmen, Geschäftsmodell |
+| Technisches Grundgerüst | Projekt-Setup (Astro, Tailwind CSS), Seitenstruktur, Layout, Navigation, Komponenten | Designvorgaben (Referenz-Screenshots, Farbpalette), Review |
+| Design & Barrierefreiheit (technisch) | Umsetzung von Farbschema, Kontrastprüfung, Fokus-Stile, Skip-Link, ARIA, Tastaturbedienung, Pausieren von Animationen, axe-Prüfung | Vorgaben, manuelle Prüfung mit WAVE / axe DevTools |
+| Dashboard (Demo-App) | Zyklus-Ring, Lebensmittel-Kugeln mit Animation, Nährstoff-Balken, Rezept-Karussell | Vorgaben zum Aufbau |
+| Demo-Inhalte | Demo-Datensatz (Phasen, Lebensmittel, Nährwerte, Rezepttitel), kurze Werbe-/Funktionstexte auf Start- und Preisseite | Prüfung/Überarbeitung |
+| Gemockte Prozesse | Cookie-Banner-Logik, Mock-Login, Mock-Checkout, Kontaktformular-Validierung (ohne Rechtstexte) | – |
+| Platzhalter-Logo (SVG) | Einfache Arbeitsversion der Bildmarke | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |
+| Deployment | GitHub-Actions-Workflow für GitHub Pages | – |
+
+## Wofür KI NICHT verwendet wurde
+
+- Barrierefreiheitserklärung
+- Lizenzbedingungen (Nutzungsrechte, verbleibende Rechte, Haftungsbeschränkung)
+- Datenschutzerklärung, Texte im Cookie-Banner und Einwilligungstexte in Formularen
+- Impressum / Offenlegung
+- Markenrecherche, Bedeutung der Marken, Zuordnung der Nizza-Klassen
+- Dokumentation der Urheberrechte und Lizenzen der Medien
+
+Diese Inhalte sind auf der Website als „✍️ Platzhalter“ markiert und werden eigenständig verfasst.
+
+## Kurzfassung für das Abgabefeld
+
+> KI (Claude) wurde ausschließlich für technische Teile verwendet: Projekt-Setup, HTML/CSS/JS-Umsetzung,
+> responsive Layout, technische Barrierefreiheitsmaßnahmen, gemockte Prozesse (Login, Checkout,
+> Kontaktformular, Cookie-Banner), Demo-Daten sowie GitHub-Pages-Deployment. Sämtliche rechtlichen Inhalte
+> (Barrierefreiheitserklärung, Marken & Nizza-Klassen, Lizenz, Datenschutzerklärung, Impressum,
+> Urheberrechts-/Lizenzdokumentation der Medien) wurden selbstständig verfasst.

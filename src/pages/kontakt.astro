@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+import { url } from '../data/site';
+---
+<Layout title="Kontakt">
+  <div class="container-page py-12 md:py-16">
+    <h1 class="text-4xl font-semibold tracking-tight">Kontakt</h1>
+    <p class="mt-2 text-lg text-ink-soft">Fragen zu Abo, App oder Rezepten? Schreib uns.</p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+      <form id="contact" class="card space-y-5 p-6 sm:p-8" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="c-name" class="block font-medium">Name <span aria-hidden="true">*</span></label>
+            <input id="c-name" name="name" required autocomplete="name" aria-describedby="c-name-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+            <p id="c-name-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte gib deinen Namen ein.</p>
+          </div>
+          <div>
+            <label for="c-email" class="block font-medium">E-Mail <span aria-hidden="true">*</span></label>
+            <input id="c-email" name="email" type="email" required autocomplete="email" aria-describedby="c-email-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+            <p id="c-email-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte gib eine gültige E-Mail-Adresse ein.</p>
+          </div>
+        </div>
+        <div>
+          <label for="c-topic" class="block font-medium">Thema</label>
+          <select id="c-topic" name="topic" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25">
+            <option>Allgemeine Frage</option><option>Abo & Zahlung</option><option>Technisches Problem</option><option>Datenschutz-Anfrage</option>
+          </select>
+        </div>
+        <div>
+          <label for="c-msg" class="block font-medium">Nachricht <span aria-hidden="true">*</span></label>
+          <textarea id="c-msg" name="msg" rows="5" required aria-describedby="c-msg-err" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25"></textarea>
+          <p id="c-msg-err" class="mt-1 text-sm text-blush-ink" hidden>Bitte schreib eine Nachricht.</p>
+        </div>
+        <label class="flex gap-3">
+          <input type="checkbox" name="privacy" required aria-describedby="c-privacy-err" class="mt-1 size-5 shrink-0 accent-ink" />
+          <span>[Platzhalter – Datenschutzhinweis zum Formular selbst formulieren, Link: <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a>] <span aria-hidden="true">*</span></span>
+        </label>
+        <p id="c-privacy-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Datenschutzhinweis.</p>
+        <button type="submit" class="btn-primary">Nachricht senden</button>
+        <p class="text-sm text-ink-soft">* Pflichtfeld · Simuliert: Es wird nichts versendet.</p>
+      </form>
+
+      <aside class="card h-fit p-6 sm:p-8" aria-labelledby="direct-h">
+        <h2 id="direct-h" class="text-lg font-semibold">Direkt erreichen</h2>
+        <div class="mt-4">
+          <LegalPlaceholder what="Kontaktdaten (Adresse, E-Mail, Telefon, Erreichbarkeit)" />
+        </div>
+      </aside>
+    </div>
+
+    <div id="c-success" role="status" tabindex="-1" class="card mt-6 p-6" hidden>
+      <p class="text-lg font-semibold">💌 Danke für deine Nachricht!</p>
+      <p class="mt-1 text-ink-soft">(Simuliert – es wurde nichts versendet.)</p>
+    </div>
+  </div>
+</Layout>
+<script>
+  const form = document.getElementById('contact') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let first: HTMLElement | null = null;
+    for (const [field, err] of [['name', 'c-name-err'], ['email', 'c-email-err'], ['msg', 'c-msg-err'], ['privacy', 'c-privacy-err']]) {
+      const el = form.elements.namedItem(field) as HTMLInputElement;
+      const ok = el.checkValidity();
+      el.setAttribute('aria-invalid', String(!ok));
+      document.getElementById(err)!.hidden = ok;
+      if (!ok && !first) first = el;
+    }
+    if (first) { first.focus(); return; }
+    form.hidden = true;
+    const s = document.getElementById('c-success')!;
+    s.hidden = false; s.focus();
+  });
+</script>

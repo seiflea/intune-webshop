@@ -1,0 +1,11 @@
+---
+// Platzhalter für Rechtstexte. Laut LVA-Leitung müssen diese Texte
+// SELBST verfasst werden (kein KI-generierter Inhalt).
+interface Props { what: string }
+const { what } = Astro.props;
+---
+<div class="rounded-2xl border-2 border-dashed border-blush-ink/40 bg-blush-soft/60 p-6">
+  <p class="font-semibold text-blush-ink">✍️ Platzhalter: {what}</p>
+  <p class="mt-1 text-ink-soft">Dieser Text wird eigenständig verfasst (siehe KI-Verwendung.md).</p>
+  <slot />
+</div>

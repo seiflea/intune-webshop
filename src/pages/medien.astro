@@ -1,0 +1,34 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import LegalPlaceholder from '../components/LegalPlaceholder.astro';
+// Tabelle aller eingesetzten Medien. Neue Einträge hier ergänzen.
+const media = [
+  { medium: 'Schriftart „Outfit“', typ: 'Schriftart', quelle: 'Fontsource (npm @fontsource-variable/outfit), lokal eingebunden', urheber: '', lizenz: '', ort: 'gesamte Website' },
+  { medium: 'Emojis', typ: 'Grafik/Zeichen', quelle: 'System-Emoji-Schrift des Endgeräts (Unicode-Zeichen)', urheber: '', lizenz: '', ort: 'Dashboard, Startseite' },
+  { medium: 'Logo / Bildmarke', typ: 'Grafik (SVG)', quelle: 'Eigenes Werk', urheber: '', lizenz: '', ort: 'Header, Favicon' },
+  { medium: '[Video]', typ: 'Video', quelle: '', urheber: '', lizenz: '', ort: 'Startseite' },
+  { medium: '[Sound]', typ: 'Audio', quelle: '', urheber: '', lizenz: '', ort: '' },
+  { medium: '[Foto]', typ: 'Bild', quelle: '', urheber: '', lizenz: '', ort: '' },
+  { medium: 'Website-Texte & Rezepte', typ: 'Text', quelle: '', urheber: '', lizenz: '', ort: 'gesamte Website' },
+];
+const cols = ['Medium', 'Typ', 'Quelle', 'Urheber:in', 'Lizenz / Recht', 'Verwendet in'];
+---
+<LegalLayout title="Quellen & Lizenzen" lead="Übersicht aller verwendeten Medien und ihrer Nutzungsrechte.">
+  <div class="overflow-x-auto rounded-2xl ring-1 ring-ink/10" tabindex="0" role="region" aria-label="Medientabelle">
+    <table class="w-full min-w-[40rem] text-left text-sm">
+      <thead class="bg-lilac-soft"><tr>{cols.map((c) => <th scope="col" class="px-4 py-3 font-semibold">{c}</th>)}</tr></thead>
+      <tbody>
+        {media.map((m) => (
+          <tr class="border-t border-ink/10">
+            <th scope="row" class="px-4 py-3 font-medium">{m.medium}</th>
+            <td class="px-4 py-3">{m.typ}</td><td class="px-4 py-3">{m.quelle || '–'}</td>
+            <td class="px-4 py-3">{m.urheber || '–'}</td><td class="px-4 py-3">{m.lizenz || '–'}</td><td class="px-4 py-3">{m.ort || '–'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-8">
+    <LegalPlaceholder what="Urheber, Lizenzen und Begründung der Verwertungsrechte je Medium" />
+  </div>
+</LegalLayout>

@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
+import { url } from '../data/site';
+---
+<Layout title="Anmelden">
+  <div class="container-page grid place-items-center py-16">
+    <form id="login" class="card w-full max-w-md p-8">
+      <Logo size={48} />
+      <h1 class="mt-4 text-3xl font-semibold">Willkommen zurück</h1>
+      <p class="mt-1 text-ink-soft">Demo-Login: beliebigen Namen eingeben, es wird nichts geprüft oder übertragen.</p>
+      <label for="u" class="mt-6 block font-medium">Vorname</label>
+      <input id="u" name="u" required autocomplete="given-name" class="mt-1 w-full rounded-xl bg-white px-4 py-3 ring-1 ring-ink/25" />
+      <button class="btn-primary mt-6 w-full" type="submit">Zur Demo-App</button>
+    </form>
+  </div>
+</Layout>
+<script define:vars={{ target: url('app') }}>
+  document.getElementById('login').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = document.getElementById('u').value.trim();
+    if (v) localStorage.setItem('pt-user', v);
+    location.href = target;
+  });
+</script>
