@@ -1,4 +1,4 @@
-# Phasenteller – Webshop (Praxisbeispiel Daten- und Informatikrecht)
+# InTune – Webshop (Praxisbeispiel Daten- und Informatikrecht)
 
 Fiktiver Webshop für eine App, die Ernährung an die Zyklusphase anpasst. Statische Website,
 alle Prozesse (Login, Checkout, Kontakt, Analyse) sind simuliert.

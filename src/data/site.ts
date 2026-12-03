@@ -2,9 +2,9 @@
 // ACHTUNG: Name ist ein ARBEITSTITEL. Vor Abgabe Markenrecherche
 // (EUIPO eSearch, TMview, Madrid Monitor) selbst durchführen und ggf. ersetzen.
 export const site = {
-  brand: 'Phasenteller',
+  brand: 'InTune',
   tagline: 'Essen im Takt deines Zyklus',
-  company: 'Phasenteller GmbH (fiktiv)',
+  company: 'InTune GmbH (fiktiv)',
   city: 'Wien',
 };
 

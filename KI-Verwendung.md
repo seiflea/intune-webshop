@@ -18,7 +18,7 @@ Verwendetes Tool: Claude (Anthropic) über Claude Code.
 | Dashboard (Demo-App) | Zyklus-Ring, Lebensmittel-Kugeln mit Animation, Nährstoff-Balken, Rezept-Karussell | Vorgaben zum Aufbau |
 | Demo-Inhalte | Demo-Datensatz (Phasen, Lebensmittel, Nährwerte, Rezepttitel), kurze Werbe-/Funktionstexte auf Start- und Preisseite | Prüfung/Überarbeitung |
 | Gemockte Prozesse | Cookie-Banner-Logik, Mock-Login, Mock-Checkout, Kontaktformular-Validierung (ohne Rechtstexte) | – |
-| Platzhalter-Logo (SVG) | Einfache Arbeitsversion der Bildmarke | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |
+| Logo (SVG) | Umsetzung der Bildmarke nach Vorgabe (minimalistische Blume, nur Rosa- und Grüntöne) | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |
 | Deployment | GitHub-Actions-Workflow für GitHub Pages | – |
 
 ## Wofür KI NICHT verwendet wurde
