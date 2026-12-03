@@ -5,4 +5,4 @@ dist/
 .env
 
 # Ausgangsdateien (z. B. Musik) – nicht als Einzeldatei veröffentlichen
-media/
+/media/
