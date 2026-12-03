@@ -14,16 +14,20 @@ export function initDashboard() {
   if (name) document.querySelectorAll('[data-username]').forEach((el) => (el.textContent = name));
 
   // --- Zyklustag / Phase
-  const slider = $<HTMLInputElement>('#day')!;
-  const out = $<HTMLOutputElement>('#day-out')!;
   const live = $('#phase-live')!;
   const marker = $<SVGGElement>('#ring-marker')!;
+  const ring = $<SVGSVGElement>('#ring')!;
+  const jumps = [...document.querySelectorAll<HTMLButtonElement>('[data-jump]')];
   let currentPhase = '';
+  let currentDay = 3;
 
   const setDay = (day: number, announce = true) => {
+    day = Math.max(1, Math.min(len, Math.round(day)));
+    currentDay = day;
     const p = phases.find((x) => day >= x.from && day <= x.to) ?? phases[0];
-    slider.value = String(day);
-    out.textContent = `Tag ${day}`;
+    marker.setAttribute('aria-valuenow', String(day));
+    marker.setAttribute('aria-valuetext', `Tag ${day}, ${p.name}`);
+    jumps.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.jumpPhase === p.id)));
     $('[data-phase-name]')!.textContent = p.name;
     $('[data-phase-days]')!.textContent = `Tag ${day} von ${len}`;
     marker.style.transform = `rotate(${((day - 0.5) / len) * 360}deg)`;
@@ -38,7 +42,47 @@ export function initDashboard() {
     }
     localStorage.setItem('pt-day', String(day));
   };
-  slider.addEventListener('input', () => setDay(Number(slider.value)));
+
+  // Phase per Button wählen (Alternative zum Ziehen, WCAG 2.5.7)
+  jumps.forEach((b) => b.addEventListener('click', () => setDay(Number(b.dataset.jump))));
+
+  // Marker am Ring ziehen oder auf den Ring klicken
+  const dayFromPointer = (e: PointerEvent) => {
+    const r = ring.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    let deg = (Math.atan2(dy, dx) * 180) / Math.PI + 90; // 0° = oben
+    if (deg < 0) deg += 360;
+    return Math.floor((deg / 360) * len) + 1;
+  };
+  const onRing = (e: PointerEvent) => {
+    const r = ring.getBoundingClientRect();
+    const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) / (r.width / 280);
+    return d > 85 && d < 145; // Ring-Radius 120 im viewBox-Maß
+  };
+  let dragging = false;
+  ring.addEventListener('pointerdown', (e) => {
+    if (!onRing(e) && !(e.target as Element).closest('#ring-marker')) return;
+    dragging = true;
+    ring.setPointerCapture(e.pointerId);
+    marker.classList.add('dragging');
+    setDay(dayFromPointer(e));
+  });
+  ring.addEventListener('pointermove', (e) => { if (dragging) setDay(dayFromPointer(e)); });
+  const stop = () => { dragging = false; marker.classList.remove('dragging'); };
+  ring.addEventListener('pointerup', stop);
+  ring.addEventListener('pointercancel', stop);
+
+  // Tastatur: Pfeile ±1 Tag, Bild auf/ab = nächste Phase, Pos1/Ende
+  marker.addEventListener('keydown', (e) => {
+    const idx = phases.findIndex((x) => currentDay >= x.from && currentDay <= x.to);
+    const map: Record<string, number> = {
+      ArrowRight: currentDay + 1, ArrowUp: currentDay + 1, ArrowLeft: currentDay - 1, ArrowDown: currentDay - 1,
+      PageUp: phases[(idx + 1) % phases.length].from, PageDown: phases[(idx - 1 + phases.length) % phases.length].from,
+      Home: 1, End: len,
+    };
+    if (e.key in map) { e.preventDefault(); setDay(map[e.key]); }
+  });
 
   // --- Animation pausieren (WCAG 2.2.2) + reduced motion
   const toggle = $<HTMLButtonElement>('#motion-toggle')!;

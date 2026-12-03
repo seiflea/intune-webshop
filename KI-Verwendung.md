@@ -15,7 +15,7 @@ Verwendetes Tool: Claude (Anthropic) über Claude Code.
 | Ideenfindung Produkt (Aufgabe 0) | Gegenüberstellung von zwei Produktideen, Vorschlag eines Steckbriefs | Auswahl der Idee, finale Festlegung von Produkt, Unternehmen, Geschäftsmodell |
 | Technisches Grundgerüst | Projekt-Setup (Astro, Tailwind CSS), Seitenstruktur, Layout, Navigation, Komponenten | Designvorgaben (Referenz-Screenshots, Farbpalette), Review |
 | Design & Barrierefreiheit (technisch) | Umsetzung von Farbschema, Kontrastprüfung, Fokus-Stile, Skip-Link, ARIA, Tastaturbedienung, Pausieren von Animationen, axe-Prüfung | Vorgaben, manuelle Prüfung mit WAVE / axe DevTools |
-| Dashboard (Demo-App) | Zyklus-Ring, Lebensmittel-Kugeln mit Animation, Nährstoff-Anzeige, Rezept-Karussell; Auswahl und Download der Fluent-Emoji-3D-Grafiken (MIT-Lizenz) | Vorgaben zu Aufbau und Bildstil |
+| Dashboard (Demo-App) | Zyklus-Ring mit ziehbarem Marker und Phasen-Auswahl, Lebensmittel-Kugeln mit Animation, Nährstoff-Anzeige, Rezept-Karussell; Auswahl und Download der Fluent-Emoji-3D-Grafiken (MIT-Lizenz) | Vorgaben zu Aufbau und Bildstil |
 | Demo-Inhalte | Demo-Datensatz (Phasen, Lebensmittel, Nährwerte, Rezepttitel), kurze Werbe-/Funktionstexte auf Start- und Preisseite | Prüfung/Überarbeitung |
 | Gemockte Prozesse | Cookie-Banner-Logik, Mock-Login, Mock-Checkout, Kontaktformular-Validierung (ohne Rechtstexte) | – |
 | Logo (SVG) | Umsetzung der Bildmarke nach Vorgabe (minimalistische Blume, nur Rosa- und Grüntöne) | Wird im Rahmen von Aufgabe 3 selbst gestaltet/geprüft |
