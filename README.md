@@ -72,7 +72,8 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 | Schriftart „Outfit“ | Fontsource (`@fontsource-variable/outfit`), Outfit Project Authors | SIL Open Font License 1.1 |
 | Logo / Bildmarke | eigene Gestaltung (SVG) | – |
 | Texte (Werbetexte, Rezeptnamen, Nährwerte) | erstellt mit KI-Unterstützung, siehe KI-Verwendung.md | – |
-| Video, Sound | **noch offen** (Platzhalter auf der Startseite) | – |
+| Video „InTune in 40 Sekunden“ | automatisierte Bildschirmaufnahme der eigenen Website (Skript `scripts/record-video.mjs`, KI-erstellt), zeigt auch Fluent Emojis und Schrift „Outfit“ | – |
+| Musik (Tonspur des Videos) | von der Betreiberin ausgewählt, Datei `sub_clair-soft-ambient-634887.mp3` | **selbst ergänzen** |
 
 ### Barrierefreiheit (technisch umgesetzt)
 
@@ -83,7 +84,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 - Formulare mit Labels, Pflichtfeld-Kennzeichnung und Fehlermeldungen
 - Sprache `lang="de"`, responsives Layout bis 320 px
 - Automatisch geprüft mit axe-core (0 Verstöße). **Noch nicht** geprüft: Screenreader-Test, WAVE-Bericht
-- Bekannte Lücke: Video fehlt noch (braucht dann Untertitel)
+- Video: Steuerelemente, kein Autoplay, deutsche Untertitel (`.vtt`) und ausklappbare Textbeschreibung
 
 ### Wo die Rechtstexte hingehören
 
@@ -122,6 +123,7 @@ npm run build    # Ausgabe in dist/
 | `src/data/site.ts` | Firmenname, Navigation |
 | `src/styles/global.css` | Farben (nur Rosa/Grün), Schrift, Basis-Stile |
 | `public/media/emoji/` | Fluent-Emoji-3D-Bilder + Lizenztext |
+| `public/media/video/` | Demo-Video, Poster, Untertitel (`scripts/record-video.mjs` erzeugt es neu) |
 
 ## Deployment
 

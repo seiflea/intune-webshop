@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .env
+
+# Ausgangsdateien (z. B. Musik) – nicht als Einzeldatei veröffentlichen
+media/
