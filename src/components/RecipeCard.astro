@@ -5,7 +5,7 @@ interface Props { recipe: Recipe; index: number }
 const { recipe: r, index } = Astro.props;
 const bg = ['bg-blush-soft', 'bg-mint', 'bg-rose-soft', 'bg-sprout'][index % 4];
 ---
-<li class="recipe-slide w-[17rem] shrink-0 transition duration-300 ease-out sm:w-[19rem]" data-slide>
+<li class="recipe-slide w-[17rem] shrink-0 origin-center will-change-transform sm:w-[19rem]" data-slide>
   <article class={`flex h-full flex-col rounded-[2rem] p-5 shadow-soft ring-1 ring-ink/5 ${bg}`}>
     <div class="flex items-start justify-between gap-2">
       <p class="chip bg-white/80 text-xs text-ink">✦ Für deine Phase</p>
@@ -17,7 +17,7 @@ const bg = ['bg-blush-soft', 'bg-mint', 'bg-rose-soft', 'bg-sprout'][index % 4];
     </div>
 
     <div class="relative mx-auto mt-2 grid size-44 place-items-center rounded-full bg-white/90 shadow-lg ring-8 ring-white/50 sm:size-48">
-      <img src={url(`media/emoji/${r.img}.png`)} alt="" width="256" height="256" loading="lazy" class="size-[70%] drop-shadow-xl" />
+      <img src={url(`media/emoji/${r.img}.png`)} alt="" width="256" height="256" loading="lazy" draggable="false" class="size-[70%] drop-shadow-xl" />
     </div>
 
     <div class="mt-5 flex items-end justify-between gap-3">

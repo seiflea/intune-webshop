@@ -5,7 +5,7 @@ interface Props { recipes: Recipe[]; label: string }
 const { recipes, label } = Astro.props;
 ---
 <div class="relative" data-carousel>
-  <ul class="carousel carousel-center flex items-center gap-5 overflow-x-auto py-6 cursor-grab" tabindex="0" aria-label={label} data-track>
+  <ul class="carousel carousel-center relative flex select-none items-center gap-5 overflow-x-auto py-6 cursor-grab" tabindex="0" aria-label={label} data-track>
     {recipes.map((r, i) => <RecipeCard recipe={r} index={i} />)}
   </ul>
   <div class="mt-2 flex items-center justify-center gap-4">

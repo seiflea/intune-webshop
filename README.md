@@ -79,12 +79,16 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 
 - Farbkontraste für Text ≥ 4.5:1 (Tokens in `src/styles/global.css` dokumentiert)
 - Skip-Link „Zum Inhalt springen“, Landmarks (header/nav/main/footer), korrekte Überschriften
-- Sichtbarer Fokus, alles per Tastatur bedienbar (Karussell auch mit Pfeiltasten)
+- Sichtbarer Fokus; das Rezeptkarussell unterstützt Pfeiltasten
 - Animationen pausierbar, `prefers-reduced-motion` wird respektiert
 - Formulare mit Labels, Pflichtfeld-Kennzeichnung und Fehlermeldungen
 - Sprache `lang="de"`, responsives Layout bis 320 px
-- Automatisch geprüft mit axe-core (0 Verstöße). **Noch nicht** geprüft: Screenreader-Test, WAVE-Bericht
+- Lokale Prüfung am 3. Dezember 2026: axe-core meldete auf allen 12 Seiten im getesteten Ausgangszustand 0 Verstöße. Die Tab-Reihenfolge wurde in Chrome bei 1280 und 390 Pixel Breite geprüft. Der Cookie-Bereich wurde in den Seitenfluss verschoben, damit er keine fokussierten Elemente überdeckt.
+- Per Tastatur geprüft: Skip-Link, mobiles Menü, Cookie-Einstellungen, Videowiedergabe und -pause, Kontaktformular, Demo-Anmeldung, Zyklusregler, Rezeptkarussell und simulierte Kasse.
+- WAVE meldete am 3. Dezember 2026 für alle 12 veröffentlichten Seiten je 0 Fehler und 0 Kontrastfehler. Hinweise: Startseite 17, Demo-App 17, Preise 2, übrige Seiten je 1. Diese Ergebnisse beziehen sich auf den Stand auf GitHub Pages vor den lokalen Änderungen.
+- Der Accessibility Tree wurde stichprobenartig geprüft. Eine Prüfung der Sprachausgabe mit einem Screenreader steht aus. Die Ergebnisse belegen keine vollständige WCAG-2.2-AA-Konformität.
 - Video: Steuerelemente, kein Autoplay, deutsche Untertitel (`.vtt`) und ausklappbare Textbeschreibung
+- Für das Demo-Video mit Musikspur fehlt eine synchronisierte Audiodeskription (WCAG 2.2, Erfolgskriterium 1.2.5).
 
 ### Wo die Rechtstexte hingehören
 
@@ -93,7 +97,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 | Impressum | `src/pages/impressum.astro` | ganzer Text |
 | Datenschutzerklärung | `src/pages/datenschutz.astro` | ganzer Text |
 | Lizenzbedingungen | `src/pages/lizenz.astro` | ganzer Text |
-| Barrierefreiheitserklärung | `src/pages/barrierefreiheit.astro` | ganzer Text |
+| Barrierefreiheitserklärung | `src/pages/barrierefreiheit.astro` | Gliederung als Kommentar vorhanden, Erklärungstext selbst verfassen |
 | Quellen & Lizenzen | `src/pages/medien.astro` | Tabelle ergänzen + Begründung |
 | Über uns / Marken / Nizza-Klassen | `src/pages/ueber-uns.astro` | Geschichte, 3 Markenformen |
 | Kontakt | `src/pages/kontakt.astro` | Kontaktdaten, Checkbox-Text |

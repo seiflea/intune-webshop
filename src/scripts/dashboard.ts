@@ -117,66 +117,137 @@ export function initDashboard() {
   });
 
   // --- Karussell: zentrierte aktive Karte, Punkte, Pfeile, Maus-Drag
+  // Maus: eigener Drag mit Pointer-Capture (kein 'Hängenbleiben', wenn die Maus
+  // außerhalb des Fensters losgelassen wird) + weiche, eigene Einrast-Animation.
+  // Touch/Trackpad: natives Scrollen mit CSS-Scroll-Snap.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
   const carousels = new Map<HTMLElement, () => void>();
+
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-track]')!;
     const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
     const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
     const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
-    let active = 0;
+    const clamp = (i: number) => Math.max(0, Math.min(slides.length - 1, i));
+    let active = 0;     // Karte, die gerade am nächsten zur Mitte ist
+    let target = -1;    // Ziel einer laufenden Animation
+    let anim = 0;
 
-    const goTo = (i: number) => {
-      const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
-      track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2, behavior: paused ? 'auto' : 'smooth' });
+    const leftFor = (i: number) => {
+      const s = slides[clamp(i)];
+      const max = track.scrollWidth - track.clientWidth;
+      return Math.round(Math.max(0, Math.min(max, s.offsetLeft - (track.clientWidth - s.clientWidth) / 2)));
     };
+    const snapOn = () => (track.style.scrollSnapType = '');
+    const snapOff = () => (track.style.scrollSnapType = 'none');
+
+    const animateTo = (i: number) => {
+      i = clamp(i);
+      cancelAnimationFrame(anim);
+      const from = track.scrollLeft;
+      const to = leftFor(i);
+      const dist = to - from;
+      target = i;
+      if (reduceMotion || Math.abs(dist) < 1) {
+        snapOff(); track.scrollLeft = to; snapOn(); target = -1; return;
+      }
+      const dur = Math.min(700, 320 + Math.abs(dist) * 0.3);
+      const t0 = performance.now();
+      snapOff();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur);
+        track.scrollLeft = from + dist * easeOut(t);
+        if (t < 1) anim = requestAnimationFrame(step);
+        else { anim = 0; target = -1; snapOn(); }
+      };
+      anim = requestAnimationFrame(step);
+    };
+    const stopAnim = () => { cancelAnimationFrame(anim); anim = 0; target = -1; };
+
+    // Skalierung der Nachbarkarten + Status (max. einmal pro Frame)
+    let queued = false;
     const update = () => {
+      queued = false;
       const center = track.scrollLeft + track.clientWidth / 2;
       let best = 0, bestD = Infinity;
       slides.forEach((s, i) => {
         const d = Math.abs(s.offsetLeft + s.clientWidth / 2 - center);
         const t = Math.min(1, d / (s.clientWidth + 20));
-        s.style.transform = `scale(${1 - 0.12 * t})`;
+        s.style.transform = `scale(${(1 - 0.1 * t).toFixed(4)})`;
         if (d < bestD) { bestD = d; best = i; }
       });
       active = best;
-      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === active)));
-      prev.disabled = active === 0;
-      next.disabled = active === slides.length - 1;
+      const shown = target >= 0 ? target : active;
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === shown)));
+      prev.disabled = shown === 0;
+      next.disabled = shown === slides.length - 1;
     };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     carousels.set(root, update);
 
-    prev.addEventListener('click', () => goTo(active - 1));
-    next.addEventListener('click', () => goTo(active + 1));
-    dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    const base = () => (target >= 0 ? target : active);
+    prev.addEventListener('click', () => animateTo(base() - 1));
+    next.addEventListener('click', () => animateTo(base() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => animateTo(i)));
+    track.addEventListener('scroll', queue, { passive: true });
     track.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(active + 1); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(active - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); animateTo(base() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); animateTo(base() - 1); }
     });
-    window.addEventListener('resize', update);
+    // Touch/Trackpad unterbricht eine laufende Animation
+    track.addEventListener('wheel', () => { if (anim) { stopAnim(); snapOn(); } }, { passive: true });
+    track.addEventListener('touchstart', () => { if (anim) { stopAnim(); snapOn(); } }, { passive: true });
+    window.addEventListener('resize', () => { snapOff(); track.scrollLeft = leftFor(active); snapOn(); update(); });
     update();
 
-    // Drag-to-swipe mit der Maus (Touch scrollt nativ)
-    let startX = 0, startLeft = 0, dragging = false, moved = false;
+    // --- Maus-Drag
+    type Drag = { id: number; x: number; left: number; start: number; moved: boolean; samples: { x: number; t: number }[] };
+    let drag: Drag | null = null;
+    let suppressClick = false;
+
     track.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || (e.target as HTMLElement).closest('button')) return;
-      dragging = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
-      track.style.scrollSnapType = 'none';
+      if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target as HTMLElement).closest('button')) return;
+      stopAnim();
+      drag = { id: e.pointerId, x: e.clientX, left: track.scrollLeft, start: active, moved: false, samples: [{ x: e.clientX, t: e.timeStamp }] };
+      track.setPointerCapture(e.pointerId);
+      snapOff();
     });
-    window.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 3) moved = true;
-      track.scrollLeft = startLeft - dx;
+    track.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (e.buttons === 0) return endDrag();          // Sicherheitsnetz
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 5) { drag.moved = true; track.classList.add('is-dragging'); }
+      if (!drag.moved) return;
+      const max = track.scrollWidth - track.clientWidth;
+      track.scrollLeft = Math.max(0, Math.min(max, drag.left - dx));
+      drag.samples.push({ x: e.clientX, t: e.timeStamp });
+      while (drag.samples.length > 2 && e.timeStamp - drag.samples[0].t > 100) drag.samples.shift();
     });
-    window.addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false;
-      track.style.scrollSnapType = '';
-      if (moved) goTo(active);
-    });
-    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    const endDrag = () => {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      if (track.hasPointerCapture(d.id)) track.releasePointerCapture(d.id);
+      track.classList.remove('is-dragging');
+      if (!d.moved) { snapOn(); return; }
+      suppressClick = true;
+      setTimeout(() => (suppressClick = false), 0);
+      update();
+      // Geschwindigkeit der letzten ~100 ms: schnelles Wischen springt eine Karte weiter
+      const a = d.samples[0], b = d.samples[d.samples.length - 1];
+      const v = b.t > a.t ? (b.x - a.x) / (b.t - a.t) : 0; // px/ms
+      const dir = v < -0.35 ? 1 : v > 0.35 ? -1 : 0;
+      let i = active;
+      if (dir !== 0 && active === d.start) i = d.start + dir;
+      animateTo(i);
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('lostpointercapture', endDrag);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('click', (e) => { if (suppressClick) { e.preventDefault(); e.stopPropagation(); } }, true);
   });
 
   setDay(Number(localStorage.getItem('pt-day') ?? 3), false);

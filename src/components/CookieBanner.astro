@@ -2,9 +2,9 @@
 import { url } from '../data/site';
 ---
 <!-- Gemockter Cookie-Consent: speichert Auswahl in localStorage, lädt kein echtes Tracking. -->
-<div id="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden
-     class="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-2xl card p-6 sm:inset-x-6">
-  <h2 id="cookie-title" class="flex items-center gap-2 text-lg font-semibold"><img src={url("media/emoji/cookie.png")} alt="" width="256" height="256" class="size-7" /> Cookie-Einstellungen</h2>
+<section id="cookie-banner" aria-labelledby="cookie-title" hidden
+     class="mx-auto mt-4 w-[calc(100%-1.5rem)] max-w-2xl card p-6">
+  <h2 id="cookie-title" tabindex="-1" class="flex items-center gap-2 text-lg font-semibold"><img src={url("media/emoji/cookie.png")} alt="" width="256" height="256" class="size-7" /> Cookie-Einstellungen</h2>
   <p class="mt-2 text-ink-soft">
     [Platzhalter – Text selbst verfassen] Details in der <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a>.
   </p>
@@ -23,13 +23,16 @@ import { url } from '../data/site';
     <button type="button" data-consent="selection" class="btn-ghost">Auswahl speichern</button>
     <button type="button" data-consent="all" class="btn-ghost">Alle akzeptieren</button>
   </div>
-</div>
+</section>
 
 <script>
   const KEY = 'pt-consent';
   const banner = document.getElementById('cookie-banner')!;
   const form = document.getElementById('cookie-form') as HTMLFormElement;
   const stats = form.elements.namedItem('statistics') as HTMLInputElement;
+  const heading = document.getElementById('cookie-title')!;
+  const main = document.getElementById('main')!;
+  let opener: HTMLElement | null = null;
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
   const apply = (c: { statistics: boolean } | null) => {
@@ -39,6 +42,8 @@ import { url } from '../data/site';
     const c = { statistics, date: new Date().toISOString() };
     localStorage.setItem(KEY, JSON.stringify(c));
     banner.hidden = true;
+    (opener ?? main).focus();
+    opener = null;
     apply(c);
   };
 
@@ -53,8 +58,9 @@ import { url } from '../data/site';
 
   document.querySelectorAll('[data-open-cookies]').forEach((b) =>
     b.addEventListener('click', () => {
+      opener = b as HTMLElement;
       stats.checked = !!read()?.statistics;
       banner.hidden = false;
-      (banner.querySelector('button') as HTMLButtonElement).focus();
+      heading.focus();
     }));
 </script>

@@ -20,10 +20,10 @@ const { title, description = `${site.brand} – ${site.tagline}` } = Astro.props
   <body class="min-h-screen flex flex-col">
     <a href="#main" class="sr-only-focusable fixed left-3 top-3 z-[60] btn-primary">Zum Inhalt springen</a>
     <Header />
+    <CookieBanner />
     <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
     <Footer />
-    <CookieBanner />
   </body>
 </html>

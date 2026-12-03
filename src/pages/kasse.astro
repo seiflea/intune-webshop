@@ -55,9 +55,10 @@ const paid = plans.filter((p) => p.priceCents > 0);
           </label>
           <p id="terms-err" class="text-sm text-blush-ink" hidden>Bitte bestätige die Lizenzbedingungen.</p>
           <label class="flex gap-3">
-            <input type="checkbox" name="withdrawal" required class="mt-1 size-5 shrink-0 accent-ink" />
+            <input type="checkbox" name="withdrawal" required aria-describedby="withdrawal-err" class="mt-1 size-5 shrink-0 accent-ink" />
             <span>[Platzhalter – Hinweis Rücktrittsrecht bei digitalen Inhalten selbst formulieren] <span aria-hidden="true">*</span></span>
           </label>
+          <p id="withdrawal-err" class="text-sm text-blush-ink" hidden>Bitte bestätige den Hinweis zum Rücktrittsrecht.</p>
         </div>
 
         <button type="submit" class="btn-accent w-full sm:w-auto">Zahlungspflichtig bestellen</button>
@@ -93,15 +94,13 @@ const paid = plans.filter((p) => p.priceCents > 0);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     let firstInvalid: HTMLInputElement | null = null;
-    for (const id of ['name', 'email', 'terms']) {
+    for (const id of ['name', 'email', 'terms', 'withdrawal']) {
       const el = form.elements.namedItem(id) as HTMLInputElement;
       const ok = el.checkValidity();
       el.setAttribute('aria-invalid', String(!ok));
       document.getElementById(`${id}-err`)!.hidden = ok;
       if (!ok && !firstInvalid) firstInvalid = el;
     }
-    const w = form.elements.namedItem('withdrawal') as HTMLInputElement;
-    if (!w.checked && !firstInvalid) firstInvalid = w;
     if (firstInvalid) { firstInvalid.focus(); return; }
     form.hidden = true;
     const s = document.getElementById('success')!;

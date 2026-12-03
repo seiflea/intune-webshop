@@ -105,3 +105,19 @@ body {
 /* Zyklus-Marker: Fokus & Drag-Zustand */
 #ring-marker:focus-visible .marker-dot { stroke: #b8336a; stroke-width: 6; }
 #ring-marker.dragging { transition: none; cursor: grabbing; }
+
+/* Interaktive Elemente: Hand-Cursor + kurzes Feedback beim Drücken */
+@layer base {
+  button:not(:disabled), [role="button"], [role="slider"], summary, select,
+  label:has(> input[type="checkbox"]), label:has(> input[type="radio"]),
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    cursor: pointer;
+  }
+  button:disabled { cursor: not-allowed; }
+}
+:where(button, .btn, a.btn-primary, a.btn-accent, a.btn-ghost):not(:disabled):active {
+  transform: scale(0.97);
+}
+.carousel.is-dragging { cursor: grabbing; }
+.carousel.is-dragging * { pointer-events: none; }
+.carousel img { -webkit-user-drag: none; user-select: none; }
