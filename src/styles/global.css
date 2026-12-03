@@ -121,3 +121,8 @@ body {
 .carousel.is-dragging { cursor: grabbing; }
 .carousel.is-dragging * { pointer-events: none; }
 .carousel img { -webkit-user-drag: none; user-select: none; }
+
+/* Cookie-Dialog: Overlay mit weichem Einblenden */
+.cookie-dialog::backdrop { background: rgb(29 59 44 / 0.35); backdrop-filter: blur(3px); }
+.cookie-dialog[open] { animation: cookie-in 0.25s ease-out; }
+@keyframes cookie-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }

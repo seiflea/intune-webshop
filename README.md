@@ -53,7 +53,7 @@ Hinweis: Die Website setzt **keine Cookies im technischen Sinn**, sondern nutzt 
 
 ### Cookie-Banner & Analyse
 
-- Erscheint beim ersten Besuch, jederzeit wieder aufrufbar über „Cookie-Einstellungen“ im Footer.
+- Erscheint beim ersten Besuch als **modaler Dialog (Overlay)**, jederzeit wieder aufrufbar über „Cookie-Einstellungen“ im Footer. Escape schließt ohne Speichern; der Dialog erscheint dann beim nächsten Seitenaufruf erneut.
 - Kategorien: **Notwendig** (immer aktiv) und **Statistik** (optional, standardmäßig aus).
 - Buttons gleichwertig gestaltet: „Nur notwendige“, „Auswahl speichern“, „Alle akzeptieren“.
 - **Simulierte Web-Analyse:** Nur bei Einwilligung in „Statistik“ wird ein Seitenaufruf in der Browser-Konsole protokolliert. Es wird kein echtes Analyse-Tool geladen und nichts versendet.

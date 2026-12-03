@@ -1,10 +1,14 @@
 ---
 import { url } from '../data/site';
 ---
-<!-- Gemockter Cookie-Consent: speichert Auswahl in localStorage, lädt kein echtes Tracking. -->
-<section id="cookie-banner" aria-labelledby="cookie-title" hidden
-     class="mx-auto mt-4 w-[calc(100%-1.5rem)] max-w-2xl card p-6">
-  <h2 id="cookie-title" tabindex="-1" class="flex items-center gap-2 text-lg font-semibold"><img src={url("media/emoji/cookie.png")} alt="" width="256" height="256" class="size-7" /> Cookie-Einstellungen</h2>
+<!-- Gemockter Cookie-Consent als modaler Dialog (natives <dialog> mit showModal()):
+     - Fokus liegt im Dialog, Seite dahinter ist inert (kein verdeckter Fokus, WCAG 2.4.11)
+     - Escape schließt ohne zu speichern (Banner erscheint beim nächsten Seitenaufruf erneut)
+     - nach der Auswahl kehrt der Fokus zum auslösenden Element zurück
+     Speichert die Auswahl in localStorage, lädt kein echtes Tracking. -->
+<dialog id="cookie-banner" aria-labelledby="cookie-title"
+     class="cookie-dialog m-auto mb-4 w-[calc(100%-1.5rem)] max-w-2xl rounded-card bg-white p-6 text-ink shadow-soft ring-1 ring-ink/5 sm:mb-auto sm:p-8">
+  <h2 id="cookie-title" tabindex="-1" class="flex items-center gap-2 text-xl font-semibold outline-none"><img src={url("media/emoji/cookie.png")} alt="" width="256" height="256" class="size-8" /> Cookie-Einstellungen</h2>
   <p class="mt-2 text-ink-soft">
     [Platzhalter – Text selbst verfassen] Details in der <a class="text-blush-ink underline" href={url('datenschutz')}>Datenschutzerklärung</a>.
   </p>
@@ -18,49 +22,54 @@ import { url } from '../data/site';
       <span>Statistik <span class="text-ink-soft">(simulierte Web-Analyse)</span></span>
     </label>
   </form>
-  <div class="mt-5 flex flex-wrap gap-3">
+  <div class="mt-6 flex flex-wrap gap-3">
     <button type="button" data-consent="necessary" class="btn-ghost">Nur notwendige</button>
     <button type="button" data-consent="selection" class="btn-ghost">Auswahl speichern</button>
     <button type="button" data-consent="all" class="btn-ghost">Alle akzeptieren</button>
   </div>
-</section>
+</dialog>
 
 <script>
   const KEY = 'pt-consent';
-  const banner = document.getElementById('cookie-banner')!;
+  const dialog = document.getElementById('cookie-banner') as HTMLDialogElement;
   const form = document.getElementById('cookie-form') as HTMLFormElement;
   const stats = form.elements.namedItem('statistics') as HTMLInputElement;
   const heading = document.getElementById('cookie-title')!;
-  const main = document.getElementById('main')!;
   let opener: HTMLElement | null = null;
 
   const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
   const apply = (c: { statistics: boolean } | null) => {
     if (c?.statistics) console.info('[Mock-Analytics] Seitenaufruf erfasst (simuliert):', location.pathname);
   };
+  const open = (from: HTMLElement | null) => {
+    opener = from;
+    stats.checked = !!read()?.statistics;
+    if (!dialog.open) dialog.showModal();
+    heading.focus();
+  };
+  const close = () => {
+    dialog.close();
+    opener?.focus();
+    opener = null;
+  };
   const save = (statistics: boolean) => {
     const c = { statistics, date: new Date().toISOString() };
     localStorage.setItem(KEY, JSON.stringify(c));
-    banner.hidden = true;
-    (opener ?? main).focus();
-    opener = null;
+    close();
     apply(c);
   };
 
   const existing = read();
-  if (!existing) banner.hidden = false; else apply(existing);
+  if (!existing) open(null); else apply(existing);
 
-  banner.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+  dialog.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
     b.addEventListener('click', () => {
       const mode = b.dataset.consent;
       save(mode === 'all' ? true : mode === 'selection' ? stats.checked : false);
     }));
+  // Escape: schließen ohne Speichern, Fokus zurück
+  dialog.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
 
-  document.querySelectorAll('[data-open-cookies]').forEach((b) =>
-    b.addEventListener('click', () => {
-      opener = b as HTMLElement;
-      stats.checked = !!read()?.statistics;
-      banner.hidden = false;
-      heading.focus();
-    }));
+  document.querySelectorAll<HTMLElement>('[data-open-cookies]').forEach((b) =>
+    b.addEventListener('click', () => open(b)));
 </script>
