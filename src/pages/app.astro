@@ -22,7 +22,7 @@ const def = (id: string) => id !== 'menstruation';
 <Layout title="Meine Phase" description="Demo-Dashboard: Ernährung passend zur aktuellen Zyklusphase">
   <!-- HERO -->
   <section aria-labelledby="phase-heading" class="mx-auto w-full max-w-7xl px-4 pt-14 sm:px-6 lg:pt-24">
-    <div class="grid items-center gap-10 lg:grid-cols-[1fr_1.15fr_0.85fr]">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,0.85fr)]">
 
       <!-- Links: Name der Phase -->
       <div>
@@ -30,7 +30,7 @@ const def = (id: string) => id !== 'menstruation';
         <p class="mt-6 text-sm font-medium uppercase tracking-[0.2em] text-ink-soft">
           Aktuelle Phase · <span data-phase-days>Tag 3 von 28</span>
         </p>
-        <h1 id="phase-heading" class="mt-2 text-[clamp(2.75rem,5vw,4.5rem)] font-semibold leading-[0.95] tracking-tight" data-phase-name>
+        <h1 id="phase-heading" class="mt-2 text-[clamp(2.5rem,4.4vw,4.5rem)] font-semibold leading-[0.95] tracking-tight" data-phase-name>
           Menstruation
         </h1>
         {phases.map((p) => (
